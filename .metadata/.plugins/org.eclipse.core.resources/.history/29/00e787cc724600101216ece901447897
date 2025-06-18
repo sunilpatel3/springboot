@@ -1,0 +1,15 @@
+package com.javaexpress.service;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class CreditCardPayment implements PaymentProcessor{
+
+	@Override
+	public void pay(double amount) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	
+}

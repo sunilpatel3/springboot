@@ -1,0 +1,39 @@
+package com.javaexpress.service;
+
+import com.javaexpress.AppConfig;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+
+@Component
+public class PaymenService {
+
+    private final AppConfig appConfig;
+
+	private PaymentProcessor processor;
+
+    PaymenService(AppConfig appConfig) {
+        this.appConfig = appConfig;
+    }
+	
+//	@Autowired
+//	public PaymenService(PaymentProcessor processor) {
+//		super();
+//		this.processor = processor;
+//	}
+	
+	
+
+	public void makePayment(double amount) {
+		processor.pay(amount);
+	}
+
+	public PaymentProcessor getProcessor() {
+		return processor;
+	}
+
+	@Autowired
+	public void setProcessor(PaymentProcessor processor) {
+		System.out.println("setProcessor");
+		this.processor = processor;
+	}
+}

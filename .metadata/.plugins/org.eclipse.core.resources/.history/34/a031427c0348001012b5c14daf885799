@@ -1,0 +1,5 @@
+package com.javaexpress.config;
+
+public class AppConfig {
+
+}

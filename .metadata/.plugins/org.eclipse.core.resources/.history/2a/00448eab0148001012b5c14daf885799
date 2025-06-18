@@ -1,0 +1,9 @@
+package com.javaexpress.service;
+
+public class EmployeeService {
+
+	public EmployeeService() {
+		// TODO Auto-generated constructor stub
+		System.out.println("EmployeeService  ");
+	}
+}

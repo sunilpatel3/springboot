@@ -1,0 +1,6 @@
+spring.application.name=03-springboot-data-jpa
+
+
+spring.datasource.url=
+spring.datasource.username=root
+spring.datasource.password=India@123

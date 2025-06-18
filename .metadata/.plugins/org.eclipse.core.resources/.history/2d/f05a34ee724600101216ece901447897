@@ -1,0 +1,11 @@
+package com.javaexpress.service;
+
+import org.springframework.stereotype.Component;
+
+@Component
+public class PaymenService {
+
+	public void makePayment(double amount) {
+		
+	}
+}

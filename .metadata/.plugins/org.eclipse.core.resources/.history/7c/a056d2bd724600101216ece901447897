@@ -1,0 +1,6 @@
+package com.javaexpress.service;
+
+public class CreditCardPayment implements PaymentProcessor{
+
+	
+}

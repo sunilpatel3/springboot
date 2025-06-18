@@ -1,0 +1,17 @@
+package com.javaexpress.models;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+
+@Entity
+public class User {
+
+	@Id
+	private Integer userId;
+	private String firstName;
+	private String lastName;
+	private String email;
+	private String phone;
+	
+	
+}
