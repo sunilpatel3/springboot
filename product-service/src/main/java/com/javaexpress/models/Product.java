@@ -24,8 +24,4 @@ public class Product {
 	private Integer stock;
 	private LocalDateTime createdAt = LocalDateTime.now();
 	
-	public static void main(String[] args) {
-		Product product = new Product();
-		product.setName("1");
-	}
 }
