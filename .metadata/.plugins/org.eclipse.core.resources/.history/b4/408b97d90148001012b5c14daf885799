@@ -1,8 +1,0 @@
-package test.bhaskar;
-
-public class Department {
-
-	public Department() {
-		System.out.println("Department Constudctor");
-	}
-}

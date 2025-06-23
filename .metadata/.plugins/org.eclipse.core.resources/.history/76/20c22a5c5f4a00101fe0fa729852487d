@@ -1,5 +1,0 @@
-package com.javaexpress.repository;
-
-public interface UserRepository {
-
-}
