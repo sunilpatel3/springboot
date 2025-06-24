@@ -4,7 +4,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -19,6 +18,9 @@ import com.javaexpress.dto.UserDto;
 import com.javaexpress.models.User;
 import com.javaexpress.service.UserService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/users")
 public class UserController {
@@ -30,25 +32,29 @@ public class UserController {
 	
 	@PostMapping
 	@ResponseStatus(code = HttpStatus.CREATED) // 201
-	public UserDto createUser(@RequestBody UserDto userDto) {
+	@Operation(description = "Create a new user in database",summary = "Create a new user in database")
+	public UserDto createUser(@Valid @RequestBody UserDto userDto) {
 		log.info("UserController :: createUser {}",userDto.getEmailAddress());
 		return userService.save(userDto);
 		//return new ResponseEntity<>(errorAPI,HttpStatus.CREATED);
 	}
 	
 	@GetMapping("/{userId}")
+	@Operation(description = "Fetch User information from Database")
 	public User fetchUser(@PathVariable Integer userId) {
 		log.info("UserController :: fetchUser for {} ",userId);
 		return userService.findById(userId);
 	}
 	
 	@PutMapping("/{userId}")
-	public User update(@PathVariable Integer userId,@RequestBody User inputUser) {
+	@Operation(description = "Update User information in Database for existing User")
+	public User update(@PathVariable Integer userId,@Valid @RequestBody User inputUser) {
 		log.info("UserController :: update for {} {}",userId,inputUser.getEmail());
 		return userService.update(userId, inputUser);
 	}
 	
 	@DeleteMapping("/{userId}")
+	@Operation(description = "Delete User from database (Dangerous Operation) - Dont perform")
 	@ResponseStatus(code = HttpStatus.NO_CONTENT)
 	public void delete(@PathVariable Integer userId) {
 		log.info("UserController :: delete for {}",userId);

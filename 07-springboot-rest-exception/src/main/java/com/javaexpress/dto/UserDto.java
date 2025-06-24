@@ -1,15 +1,27 @@
 package com.javaexpress.dto;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+//@JsonIgnoreProperties({"lname","fname"})
 public class UserDto {
 
 	private Integer userId;
+	
+	@Size(min = 3,max = 20,message = "Name must be between 3 to 20 characters")
 	private String fname;
+	
+	@NotNull(message = "LastName must not be null")
 	private String lname;
+	
+	@Email
 	private String emailAddress;
+	
+	@Size(min = 10,max = 10,message = "Phone number must be 10 characters")
 	private String phone;
 	
 	public UserDto() {
-		// TODO Auto-generated constructor stub
 	}
 	
 	public Integer getUserId() {
