@@ -26,7 +26,7 @@ public class UserServiceImpl implements UserService{
 		//TODO : we are providing original password in db but we need to store in encoded password
 		
 		// BiDirectional
-		credential.setUser(user);
+		credential.setUser(user); 
 		User dbUser = userRepository.save(user);
 		
 		return userMapper.toDto(dbUser);
@@ -34,8 +34,8 @@ public class UserServiceImpl implements UserService{
 
 	@Override
 	public UserDto findById(Integer userId) {
-		// TODO Auto-generated method stub
-		return null;
+		return userRepository.findById(userId).map(userMapper::toDto)
+			   .orElseThrow(() -> new RuntimeException("User Not found in Db"));
 	}
 
 	@Override
