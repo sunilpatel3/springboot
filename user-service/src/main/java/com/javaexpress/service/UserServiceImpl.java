@@ -9,6 +9,8 @@ import com.javaexpress.models.Credential;
 import com.javaexpress.models.User;
 import com.javaexpress.repository.UserRepository;
 
+import jakarta.transaction.Transactional;
+
 @Service
 public class UserServiceImpl implements UserService{
 
@@ -19,6 +21,7 @@ public class UserServiceImpl implements UserService{
 	private UserMapper userMapper;
 
 	@Override
+	@Transactional()
 	public UserDto save(UserDto userDto) {
 		
 		User user = userMapper.toEntity(userDto);
