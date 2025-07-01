@@ -54,8 +54,8 @@ public class CartController {
 	// combination of path variable and request param
 	@DeleteMapping("/remove/{productId}")
 	@ResponseStatus(code = HttpStatus.NO_CONTENT)
-	public void removeItemFromCart(@PathVariable Long product,@RequestParam Long userId) {
-		cartService.removeItem(userId, product);
+	public void removeItemFromCart(@PathVariable Long productId,@RequestParam Long userId) {
+		cartService.removeItem(userId, productId);
 	}
 	
 }
