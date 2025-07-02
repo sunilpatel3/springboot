@@ -9,6 +9,10 @@ import org.springframework.stereotype.Service;
 
 import com.javaexpress.dto.CartItemRequestDto;
 import com.javaexpress.dto.CartItemResponseDTO;
+import com.javaexpress.dto.UserDto;
+import com.javaexpress.exception.ResourceNotFoundException;
+import com.javaexpress.feignclients.ProductFeignClient;
+import com.javaexpress.feignclients.UserFeignClient;
 import com.javaexpress.model.CartItem;
 import com.javaexpress.repository.CartItemRepository;
 
@@ -19,12 +23,27 @@ public class CartServiceImpl implements CartService{
 
 	@Autowired
 	private CartItemRepository cartItemRepository;
+	
+	@Autowired
+	private ProductFeignClient productFeignClient;
+	
+	@Autowired
+	private UserFeignClient userFeignClient;
 
 	@Override
 	public CartItemResponseDTO addToCart(CartItemRequestDto request) {
 		
 		// TODO : product services api need to call to fetch product information
 		// RestTempalte
+		boolean productExits = productFeignClient.isProductExits(request.getProductId());
+		if(!productExits) {
+			throw new ResourceNotFoundException("Product Does not exits in Db");
+		}
+		
+		UserDto userDto = userFeignClient.fetchUser(request.getUserId().intValue());
+		if(userDto == null) {
+			throw new ResourceNotFoundException("User Does not exits in Db");
+		}
 		
 		// TODO : user service api need to call to fetch user details
 		
