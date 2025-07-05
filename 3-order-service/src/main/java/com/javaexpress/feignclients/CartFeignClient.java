@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 
 import com.javaexpress.dto.CartItemResponseDTO;
 
-@FeignClient(name="cart-service")
+@FeignClient(name="cart-service",path="/cart")
 @LoadBalancerClient
 public interface CartFeignClient {
 

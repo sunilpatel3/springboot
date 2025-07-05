@@ -29,7 +29,7 @@ public class Order {
 	
 	private BigDecimal totalPrice;
 	
-	private String status;
+	private String status; // PLACED,CANCELLED,SHIPPED,DELIVERED,RETURNED
 	
 	private LocalDateTime palcedAt = LocalDateTime.now();
 	

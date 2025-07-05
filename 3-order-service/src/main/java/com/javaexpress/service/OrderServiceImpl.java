@@ -1,12 +1,16 @@
 package com.javaexpress.service;
 
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import com.javaexpress.dto.CartItemResponseDTO;
+import com.javaexpress.dto.OrderItemResponseDTO;
 import com.javaexpress.dto.OrderResponseDTO;
 import com.javaexpress.dto.PlaceOrderRequestDTO;
 import com.javaexpress.dto.ProductResponseDto;
@@ -15,6 +19,8 @@ import com.javaexpress.exceptions.ResourceNotFoundException;
 import com.javaexpress.feignclients.CartFeignClient;
 import com.javaexpress.feignclients.ProductFeignClient;
 import com.javaexpress.feignclients.UserFeignClient;
+import com.javaexpress.models.Order;
+import com.javaexpress.models.OrderItem;
 import com.javaexpress.repository.OrderRepository;
 
 import lombok.AllArgsConstructor;
@@ -52,18 +58,64 @@ public class OrderServiceImpl implements OrderService {
 		
 		BigDecimal totalPrice = calculateTotalPrice(cartItems);
 		
-		buildOrderItems(cartItems);
+		List<OrderItem> orderItems = buildOrderItems(cartItems);
 		
+		Order order = createOrder(request, totalPrice, orderItems);
 		
-		return null;
+		Order dbOrder = orderRepository.save(order);
+		
+		cartFeignClient.clearUserCart(request.getUserId());
+		
+		return mapToOrderResponse(dbOrder,userDto);
 	}
 
 
-	private void buildOrderItems(List<CartItemResponseDTO> cartItems) {
+	private OrderResponseDTO mapToOrderResponse(Order dbOrder, UserDto userDto) {
+		OrderResponseDTO dto = new OrderResponseDTO();
+		BeanUtils.copyProperties(dbOrder, dto,"items"); // Exclusde items to map manually
+		dto.setOrderId(dbOrder.getId());
+		dto.setUserDto(userDto);
 		
+		List<OrderItemResponseDTO> orderItemsResponse = dbOrder.getItems().stream().map(item -> {
+			OrderItemResponseDTO itemDto = new OrderItemResponseDTO();
+			BeanUtils.copyProperties(item, itemDto);
+			return itemDto;
+		}).collect(Collectors.toList());
 		
+		dto.setItems(orderItemsResponse);
+		return dto;
 	}
 
+
+	private Order createOrder(PlaceOrderRequestDTO request, BigDecimal totalPrice, List<OrderItem> orderItems) {
+		Order order = new Order();
+		order.setUserId(request.getUserId());
+		order.setTotalPrice(totalPrice);
+		order.setStatus("PLACED");
+		
+		for(OrderItem item : orderItems) {
+			item.setOrder(order);
+		}
+		
+		order.setItems(orderItems);
+		return order;
+	}
+
+
+	private List<OrderItem> buildOrderItems(List<CartItemResponseDTO> cartItems) {
+		List<OrderItem> orderItems = new ArrayList<>();
+		
+		for(CartItemResponseDTO item : cartItems) {
+			ProductResponseDto product = productFeignClient.getProduct(item.getProductId());
+			OrderItem orderItem = new OrderItem();
+			orderItem.setProductId(item.getProductId());
+			orderItem.setQuantity(item.getQuantity());
+			orderItem.setPrice(product.getPrice());
+			orderItems.add(orderItem);
+		}
+		return orderItems;
+		
+	}
 
 	private BigDecimal calculateTotalPrice(List<CartItemResponseDTO> cartItems) {
 		BigDecimal total = BigDecimal.ZERO;
@@ -88,22 +140,19 @@ public class OrderServiceImpl implements OrderService {
 		return userFeignClient.fetchUser(userId.intValue());
 	}
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
+
+	@Override
+	public void updateOrderStatus(Long orderId, String status) {
+		// TODO Auto-generated method stub
+		
+	}
+
+
+	@Override
+	public List<OrderResponseDTO> getOrdersByUser(Long userId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
 	
 }
