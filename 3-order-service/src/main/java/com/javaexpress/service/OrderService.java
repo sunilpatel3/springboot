@@ -13,4 +13,6 @@ public interface OrderService {
 	
 	List<OrderResponseDTO> getOrdersByUser(Long userId);
 	
+	OrderResponseDTO getOrderById(Long orderId);    
+	
 }

@@ -144,12 +144,18 @@ public class OrderServiceImpl implements OrderService {
 	@Override
 	public void updateOrderStatus(Long orderId, String status) {
 		// TODO Auto-generated method stub
-		
 	}
 
 
 	@Override
 	public List<OrderResponseDTO> getOrdersByUser(Long userId) {
+		// TODO Auto-generated method stub
+		return null;
+	}
+
+
+	@Override
+	public OrderResponseDTO getOrderById(Long orderId) {
 		// TODO Auto-generated method stub
 		return null;
 	}
