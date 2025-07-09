@@ -32,6 +32,7 @@ public class CartController {
 	@PostMapping
 	@ResponseStatus(code = HttpStatus.CREATED)
 	public CartItemResponseDTO addItemToCart(@RequestBody CartItemRequestDto request) {
+		log.info("CartController addItemToCart ",request.getUserId());
 		return cartService.addToCart(request);
 	}
 	

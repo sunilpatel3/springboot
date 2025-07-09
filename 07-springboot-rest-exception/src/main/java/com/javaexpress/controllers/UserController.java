@@ -30,7 +30,7 @@ public class UserController {
 	@Autowired
 	private UserService userService;
 	
-	@PostMapping
+	@PostMapping(consumes = "application/json", produces = "application/json")
 	@ResponseStatus(code = HttpStatus.CREATED) // 201
 	@Operation(description = "Create a new user in database",summary = "Create a new user in database")
 	public UserDto createUser(@Valid @RequestBody UserDto userDto) {
@@ -39,14 +39,14 @@ public class UserController {
 		//return new ResponseEntity<>(errorAPI,HttpStatus.CREATED);
 	}
 	
-	@GetMapping("/{userId}")
+	@GetMapping(value = "/{userId}", produces = "application/json")
 	@Operation(description = "Fetch User information from Database")
 	public User fetchUser(@PathVariable Integer userId) {
 		log.info("UserController :: fetchUser for {} ",userId);
 		return userService.findById(userId);
 	}
 	
-	@PutMapping("/{userId}")
+	@PutMapping(value = "/{userId}", consumes = "application/json", produces = "application/json")
 	@Operation(description = "Update User information in Database for existing User")
 	public User update(@PathVariable Integer userId,@Valid @RequestBody User inputUser) {
 		log.info("UserController :: update for {} {}",userId,inputUser.getEmail());

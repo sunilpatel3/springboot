@@ -12,8 +12,11 @@ import com.javaexpress.dto.ProductRequestDto;
 import com.javaexpress.dto.ProductResponseDto;
 import com.javaexpress.service.ProductService;
 
+import lombok.extern.slf4j.Slf4j;
+
 @RestController
 @RequestMapping("/products")
+@Slf4j
 public class ProductController {
 
 	@Autowired
@@ -21,6 +24,7 @@ public class ProductController {
 	
 	@PostMapping
 	public ProductResponseDto addProduct(@RequestBody ProductRequestDto product) {
+		log.info("ProductController addProduct {} ",product.getName());
 		return productService.addProduct(product);
 	}
 	
@@ -31,6 +35,7 @@ public class ProductController {
 	
 	@GetMapping("/exits/{productId}")
 	public boolean isProductExits(@PathVariable Long productId) {
+		log.info("ProductController isProductExits {}",productId);
 		return productService.isProductExits(productId);
 	}
 	

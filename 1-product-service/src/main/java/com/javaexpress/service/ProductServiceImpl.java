@@ -20,6 +20,7 @@ public class ProductServiceImpl implements ProductService{
 	
 	@Override
 	public ProductResponseDto addProduct(ProductRequestDto productRequestDto) {
+		log.info("ProductServiceImpl addProduct {} ",productRequestDto.getName());
 		Product product = new Product();
 		BeanUtils.copyProperties(productRequestDto, product);
 		
