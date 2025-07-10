@@ -1,4 +1,4 @@
-package com.javaexpress.models;
+package com.javaexpress.payment.models;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;

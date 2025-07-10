@@ -1,5 +1,7 @@
 package com.javaexpress.dto;
 
+import java.io.Serializable;
+
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -7,7 +9,7 @@ import lombok.Setter;
 @Getter
 @Setter
 @NoArgsConstructor
-public class UserDto {
+public class UserDto implements Serializable{
 
 	private Integer userId;
 	private String firstName;

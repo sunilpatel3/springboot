@@ -1,4 +1,4 @@
-package com.javaexpress.dto;
+package com.javaexpress.payment.dto;
 
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,5 +14,6 @@ public class UserDto {
 	private String lastName;
 	private String emailAddress;
 	private String contact;
+	private String errorMesage;
 	
 }

@@ -1,4 +1,4 @@
-package com.javaexpress.feignclients;
+package com.javaexpress.payment.feignclients;
 
 import org.springframework.cloud.openfeign.FeignClient;
 
