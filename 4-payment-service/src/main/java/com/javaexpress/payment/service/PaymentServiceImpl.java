@@ -23,38 +23,23 @@ public class PaymentServiceImpl implements PaymentService{
 	
 	@Autowired
 	private UserFeignClient userFeignClient;
+	
+	@Autowired
+	private UserIntegrationService userIntegrationService; // Inject new Service
+	
 
 	@Override
 	public PaymentResponseDTO processPayment(PaymentRequestDTO request) {
 		// TODO : Assingment for order communcation
-		UserDto userDto = fetchUser(request);
-		
+		UserDto userDto = userIntegrationService.fetchUser(request); // will trigger circuitbreaker
+
 		Payment payment = new Payment();
 		BeanUtils.copyProperties(request, payment);
 		payment.setStatus("SUCCESS");
 		
 		paymentRepository.save(payment);
-		
-		
 		return mapToDto(payment,userDto);
 	}
-
-	@CircuitBreaker(name="userServiceCB",fallbackMethod = "userFallBack")
-	private UserDto fetchUser(PaymentRequestDTO request) {
-		UserDto userDto = userFeignClient.fetchUser(request.getUserId().intValue());
-		if(userDto == null) {
-			throw new RuntimeException("User Not Found in Db");
-		}
-		return userDto;
-	}
-	
-	public UserDto userFallBack(PaymentRequestDTO request,Throwable t) {
-		log.error("User Service FallBack {}",t.getMessage());
-		UserDto userDto = new UserDto();
-		userDto.setErrorMesage("User Services in unavialable.Cannot fetch user inforamtion");
-		return userDto;
-	}
-	
 
 	private PaymentResponseDTO mapToDto(Payment payment,UserDto userDto) {
 		PaymentResponseDTO response = new PaymentResponseDTO();
