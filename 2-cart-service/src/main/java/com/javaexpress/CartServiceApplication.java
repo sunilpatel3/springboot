@@ -17,9 +17,4 @@ public class CartServiceApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(CartServiceApplication.class, args);
 	}
-
-	@Bean
-	MicrometerCapability capability(MeterRegistry registry) {
-		return new MicrometerCapability(registry);
-	}
 }

@@ -19,5 +19,5 @@ public class Favourite {
 	private Long Id;
 	
 	private Long userId;
-	private Integer productId;
+	private Long productId;
 }
