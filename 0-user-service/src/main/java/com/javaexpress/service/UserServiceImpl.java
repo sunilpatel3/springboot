@@ -10,8 +10,10 @@ import com.javaexpress.models.User;
 import com.javaexpress.repository.UserRepository;
 
 import jakarta.transaction.Transactional;
+import lombok.extern.slf4j.Slf4j;
 
 @Service
+@Slf4j
 public class UserServiceImpl implements UserService{
 
 	@Autowired
@@ -21,7 +23,7 @@ public class UserServiceImpl implements UserService{
 	private UserMapper userMapper;
 
 	@Override
-	@Transactional()
+	@Transactional
 	public UserDto save(UserDto userDto) {
 		
 		User user = userMapper.toEntity(userDto);
@@ -37,6 +39,7 @@ public class UserServiceImpl implements UserService{
 
 	@Override
 	public UserDto findById(Integer userId) {
+		log.info("UserServiceImpl findById");
 		return userRepository.findById(userId).map(userMapper::toDto)
 			   .orElseThrow(() -> new RuntimeException("User Not found in Db"));
 	}

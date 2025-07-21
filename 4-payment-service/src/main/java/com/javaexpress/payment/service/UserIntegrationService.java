@@ -20,6 +20,7 @@ public class UserIntegrationService {
 	@CircuitBreaker(name="userServiceCB",fallbackMethod = "userFallBack")
 	//@Retry
 	public UserDto fetchUser(PaymentRequestDTO request) {
+		log.info("UserIntegrationService fetchUser {}",request.getUserId());
 		UserDto userDto = userFeignClient.fetchUser(request.getUserId().intValue());
 		if(userDto == null) {
 			throw new RuntimeException("User Not Found in Db");

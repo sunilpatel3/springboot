@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: user-service
-          image: javaexpress/user-ms:41.0.0
+          image: javaexpress/user-ms:41.0.monitoring
           imagePullPolicy: Always
           ports:
           - containerPort: 8050

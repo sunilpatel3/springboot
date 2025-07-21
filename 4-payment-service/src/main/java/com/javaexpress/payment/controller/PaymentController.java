@@ -22,6 +22,7 @@ public class PaymentController {
 	
 	@PostMapping
 	public PaymentResponseDTO makePayment(@RequestBody PaymentRequestDTO request) {
+		log.info("PaymentController makePayment {}",request.getUserId());
 		return paymentService.processPayment(request);
 	}
 }

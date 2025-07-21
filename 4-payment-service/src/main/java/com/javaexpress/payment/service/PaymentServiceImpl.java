@@ -30,8 +30,9 @@ public class PaymentServiceImpl implements PaymentService{
 
 	@Override
 	public PaymentResponseDTO processPayment(PaymentRequestDTO request) {
-		// TODO : Assingment for order communcation
+		log.info("PaymentServiceImpl processPayment {}",request.getUserId());
 		UserDto userDto = userIntegrationService.fetchUser(request); // will trigger circuitbreaker
+		log.info("PaymentServiceImpl User API Success {}",userDto.getEmailAddress());
 
 		Payment payment = new Payment();
 		BeanUtils.copyProperties(request, payment);
@@ -42,6 +43,7 @@ public class PaymentServiceImpl implements PaymentService{
 	}
 
 	private PaymentResponseDTO mapToDto(Payment payment,UserDto userDto) {
+		log.info("PaymentResponseDTO returning API Response");
 		PaymentResponseDTO response = new PaymentResponseDTO();
 		BeanUtils.copyProperties(payment, response);
 		response.setPaymentId(payment.getId());
