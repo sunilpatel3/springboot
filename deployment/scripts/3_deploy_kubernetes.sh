@@ -1,6 +1,6 @@
 #! /bin/sh
 
-cd F:\\40\\git_test\\40_real_time_project\\deployment\\deployment-2
+cd D:\\41-java_fast_track\\41_workspace\\deployment\\microservices_deployments
 
 echo "Waiting for Zipkin to be fully deployed..."
 kubectl apply -f 1_zipkin.yml
@@ -28,4 +28,12 @@ kubectl apply -f 9_5_shipping_deployment.yaml
 
 kubectl apply -f 9_8_apigateway_deployment.yaml
 
+cd D:\\41-java_fast_track\\41_workspace\\deployment\\monitoring
+
+
+kubectl apply -f 1_prometheus_configmap.yml
+
+kubectl apply -f 2_prometheus-deployment.yml
+
+kubectl apply -f 3_grafana-deployment.yml
 

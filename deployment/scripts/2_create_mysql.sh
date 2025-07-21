@@ -1,8 +1,8 @@
 #! /bin/sh
 
-cd F:\\40\\git_test\\40_real_time_project\\deployment\\deployment-2
+cd D:\\41-java_fast_track\\41_workspace\\deployment\\microservices_deployments
 
-kubectl apply -f 3_user_mysql.yaml
+kubectl apply -f 3_1_user_mysql.yaml
 
 kubectl apply -f 5_product_mysql.yaml
 
