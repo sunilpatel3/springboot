@@ -25,6 +25,7 @@ public class FavouriteController {
 	@PostMapping("/user/{userId}")
 	public FavouriteDTO addProductToWishlist(@PathVariable Integer userId,@RequestParam Long productId) {
 		log.info("FavouriteController addProductToWishlist");
+		log.info("FavouriteController addProductToWishlist");
 		return favouriteService.addProductToWishList(userId, productId);
 	}
 	
