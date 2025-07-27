@@ -1,9 +1,15 @@
 package com.javaexpress.service;
 
+import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import com.javaexpress.dto.UserDto;
+import com.javaexpress.exception.UserNotFoundException;
 import com.javaexpress.mappers.UserMapper;
 import com.javaexpress.models.Credential;
 import com.javaexpress.models.User;
@@ -21,6 +27,9 @@ public class UserServiceImpl implements UserService{
 	
 	@Autowired
 	private UserMapper userMapper;
+	
+	@Autowired
+	private PasswordEncoder passwordEncoder;
 
 	@Override
 	@Transactional
@@ -29,6 +38,10 @@ public class UserServiceImpl implements UserService{
 		User user = userMapper.toEntity(userDto);
 		Credential credential = user.getCredential();
 		//TODO : we are providing original password in db but we need to store in encoded password
+		String originalPassword = credential.getPassword();
+		String encodedPassword = passwordEncoder.encode(originalPassword);
+		credential.setPassword(encodedPassword);
+		
 		
 		// BiDirectional
 		credential.setUser(user); 
@@ -50,5 +63,17 @@ public class UserServiceImpl implements UserService{
 		return null;
 	}
 	
+	@Override
+	public UserDto findByUsername(String username) {
+		log.info("UserService :: findByUsername({})", username);
+		return userRepository.findByCredentialUsername(username).map(userMapper::toDto)
+				.orElseThrow(() -> new UserNotFoundException("User with username '" + username + "' not found."));
+	}
+	
+	@Override
+	public List<UserDto> findAll() {
+		return userRepository.findAll().stream().sorted(Comparator.comparing(User::getUserId)).map(userMapper::toDto)
+				.collect(Collectors.toList());
+	}
 	
 }

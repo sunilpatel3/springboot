@@ -22,6 +22,8 @@ public class User {
 	// dont load related data immeditately when main entity is loaded - load it only when we access
 	// Credential entity owns the relatioship and the user field in it holds the forieng key
 	//@OneToOne(mappedBy = "user",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
+	// mappedBy = name of the field in the owning side
+	// inverse side - person
 	@OneToOne(mappedBy = "user",cascade = CascadeType.ALL,fetch = FetchType.LAZY)
 	private Credential credential;
 

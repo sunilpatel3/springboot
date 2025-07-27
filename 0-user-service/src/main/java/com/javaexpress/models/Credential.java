@@ -28,6 +28,7 @@ public class Credential {
 	@Column(name="role")
 	private RoleBasedAuthority roleBasedAuthority;
 	
+	// owing side - adhar card
 	@JsonIgnore // Tells Jackson not to include this field in jSON ouput
 	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name="user_id",unique = true)
